@@ -1,0 +1,14 @@
+{
+  "name": "Deadline · 不漏掉每一个截止日期",
+  "short_name": "Deadline",
+  "description": "一句话记录 deadline，自动识别中文时间，写回系统日历。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#5b6cff",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
