@@ -63,6 +63,45 @@ cd services\api
 
 覆盖中文时间解析的核心用例（13 个）。
 
+## 在 iPhone 上使用
+
+当前版本是 PWA，**不需要上架 App Store** 就能装到手机桌面。有三种方式：
+
+### 方式一：同一 Wi-Fi 下使用（最快，5 分钟）
+
+1. 电脑上运行：
+
+   ```powershell
+   .\start-lan.ps1
+   ```
+
+2. 脚本会自动弹出二维码，用 iPhone 相机扫描（或手动输入终端里显示的 `http://192.168.x.x:8000`）
+3. 在 Safari 中打开后，点底部「分享」→「添加到主屏幕」
+
+> 注意：局域网是 HTTP，添加到主屏幕后仍会用 Safari 打开；电脑关机或休眠后无法访问。
+
+### 方式二：通过 Cloudflare Tunnel 外网访问（推荐）
+
+HTTPS 是 iOS PWA 以全屏 App 形式运行的前提。用免费隧道可以把本地服务变成一个 HTTPS 地址：
+
+```powershell
+winget install --id Cloudflare.cloudflared
+cloudflared tunnel --url http://127.0.0.1:8000
+```
+
+把输出的 `https://xxxx.trycloudflare.com` 在 iPhone Safari 打开，再「添加到主屏幕」，即可获得真正的全屏体验，在外面用流量也能访问。
+
+> ⚠️ 公网地址任何人都能打开。对外暴露前建议先加访问密码，或只在内网使用。
+
+### 方式三：部署到云服务器
+
+把 `services/api` 部署到 Railway / Fly.io，前端构建产物用 Vercel / Cloudflare Pages 托管。手机随时随地可用，不依赖电脑开机。
+
+### 真正的 iOS App（上架 App Store）
+
+需要 **Mac + Apple Developer 账号（$99/年）+ Capacitor**。前端代码可以直接复用，不用重写。这是后续规划，见路线图。
+
+---
 ## 目录结构
 
 ```

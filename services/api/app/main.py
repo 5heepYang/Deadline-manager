@@ -3,12 +3,13 @@ from __future__ import annotations
 
 from contextlib import asynccontextmanager
 from datetime import datetime, timedelta
+import io
 from pathlib import Path
 
 from apscheduler.schedulers.background import BackgroundScheduler
 from fastapi import Depends, FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, PlainTextResponse
+from fastapi.responses import FileResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 
@@ -18,6 +19,7 @@ from .models import Item, Notification
 from .nlp import parse_text
 from .schemas import ItemCreate, ItemOut, ItemUpdate, ParseRequest, ParseResult, StatsOut
 from .seed import seed_if_empty
+from urllib.parse import urlparse
 
 
 def _scan_notifications() -> None:
@@ -90,6 +92,20 @@ def parse(req: ParseRequest):
         matched_text=r.matched_text,
         source_text=req.text,
     )
+
+
+@app.get("/api/qr.png")
+def qr_code(url: str = Query(...)):
+    """生成访问二维码，方便手机扫码打开（只允许 http/https）。"""
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"}:
+        raise HTTPException(400, "url 必须是 http/https")
+    import qrcode
+
+    image = qrcode.make(url, box_size=8, border=2)
+    buffer = io.BytesIO()
+    image.save(buffer, format="PNG")
+    return Response(buffer.getvalue(), media_type="image/png")
 
 
 @app.get("/api/calendar.ics")
