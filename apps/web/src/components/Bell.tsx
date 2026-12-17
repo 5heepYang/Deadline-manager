@@ -26,11 +26,10 @@ export function BellSheet({
             全部已读
           </button>
         </div>
-        <p className="sub">服务端每 5 分钟扫描一次，逾期与 24 小时内到期会提醒你</p>
         {notifications.length === 0 ? (
           <div className="empty">
             <span className="big">🔔</span>
-            还没有提醒，一切都在掌控中
+            暂无提醒
           </div>
         ) : (
           <div className="notif-list">

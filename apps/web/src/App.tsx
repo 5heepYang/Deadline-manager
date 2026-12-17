@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, icsUrl } from "./api";
 import type { Item, Notification, ParseResult, Stats } from "./types";
-import { dayDiff, fmtDate, fmtTime, fmtWeek, greeting } from "./lib";
+import { dayDiff, fmtDate, fmtTime, fmtWeek } from "./lib";
 import { WeekStrip } from "./components/WeekStrip";
 import { ItemCard } from "./components/ItemCard";
 import { ItemSheet, AddSheet } from "./components/Sheets";
 import { BellSheet } from "./components/Bell";
 import { BottomNav, type Tab } from "./components/Nav";
-import { IconArrowRight, IconCalendar, IconPlus, IconSend, IconSpark, IconBell, IconDownload } from "./components/Icons";
+import { IconArrowRight, IconCalendar, IconPlus, IconSend, IconSpark, IconBell } from "./components/Icons";
 
 function Section({ title, count, children }: { title: string; count?: number; children: ReactNode }) {
   return (
@@ -160,8 +160,8 @@ export default function App() {
     <div className="app">
       <header className="topbar">
         <div>
-          <div className="greeting">
-            {fmtDate(now)} {fmtWeek(now)} · {greeting(now)}
+          <div className="date-line">
+            {fmtDate(now)} {fmtWeek(now)}
           </div>
           <h1 className="headline">
             {stats && stats.overdue > 0 ? (
@@ -199,11 +199,12 @@ export default function App() {
               <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>
                 将添加「{preview.title}」
               </span>
-              <span style={{ marginLeft: "auto", flexShrink: 0 }}>{Math.round(preview.confidence * 100)}%</span>
             </div>
           )}
 
-          <WeekStrip items={items} />
+          <div className="week-card">
+            <WeekStrip items={items} />
+          </div>
 
           <div className="stats">
             <div className="stat danger">
@@ -233,8 +234,6 @@ export default function App() {
               <div className="empty">
                 <span className="big">☕</span>
                 今天没有到期的事
-                <br />
-                要不要提前看看接下来几天的安排？
               </div>
             ) : (
               todayList.map((item, i) => (
@@ -262,9 +261,7 @@ export default function App() {
           {active.length === 0 && (
             <div className="empty">
               <span className="big">🎉</span>
-              清空了所有待办
-              <br />
-              在上面输入「明天下午3点交周报」试试
+              没有待办事项
             </div>
           )}
         </>
@@ -301,58 +298,29 @@ export default function App() {
 
       {tab === "me" && (
         <div className="me">
-          <div className="section-head" style={{ margin: "20px 2px 4px" }}>
-            <h2>日历与提醒</h2>
-          </div>
-          <a className="me-card" href={icsUrl()} download="deadline.ics">
+          <a className="me-row" href={icsUrl()} download="deadline.ics">
             <div className="ico">
-              <IconCalendar size={20} />
+              <IconCalendar size={18} />
             </div>
-            <div className="txt">
-              <b>导出到系统日历</b>
-              <span>下载 .ics 文件，用手机日历打开即可同步</span>
-            </div>
-            <IconArrowRight size={18} className="arrow" />
+            导出到系统日历
+            <IconArrowRight size={17} className="arrow" />
           </a>
-
-          <div className="me-card">
-            <div className="ico" style={{ background: "#eef0ff", color: "#3d4fe0" }}>
-              <IconSpark size={20} />
+          <button className="me-row" onClick={() => setBellOpen(true)}>
+            <div className="ico">
+              <IconBell size={18} />
             </div>
-            <div className="txt">
-              <b>AI 时间识别</b>
-              <span>支持「明天下午3点」「下周五前」「月底」等中文表达</span>
+            提醒记录
+            <span className="value">{unread > 0 ? `${unread} 条未读` : "暂无"}</span>
+            <IconArrowRight size={17} className="arrow" />
+          </button>
+          <div className="me-row">
+            <div className="ico" style={{ background: "#f2f3f7", color: "#5a6070" }}>
+              <IconSpark size={18} />
             </div>
+            已完成 {stats?.completed ?? 0} 件
           </div>
-
-          <div className="me-card">
-            <div className="ico" style={{ background: "#e9f9f1", color: "#0f9d63" }}>
-              <IconDownload size={20} />
-            </div>
-            <div className="txt">
-              <b>数据统计</b>
-              <span>
-                共 {stats?.total_active ?? 0} 件进行中，已完成 {stats?.completed ?? 0} 件
-              </span>
-            </div>
-          </div>
-
-          <div className="me-card">
-            <div className="ico" style={{ background: "#f1f2f7", color: "#5b6270" }}>
-              <IconBell size={20} />
-            </div>
-            <div className="txt">
-              <b>提醒策略</b>
-              <span>服务端每 5 分钟扫描，逾期与 24 小时内到期各提醒一次</span>
-            </div>
-          </div>
-
-          <p style={{ textAlign: "center", fontSize: 12, color: "#9aa1ad", marginTop: 18 }}>
-            Deadline v0.1 · 本地数据 · FastAPI + React
-          </p>
         </div>
       )}
-
       <button className="fab" onClick={() => setAdding(true)} aria-label="新建日程">
         <IconPlus size={26} />
       </button>

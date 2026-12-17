@@ -44,13 +44,13 @@ export function dayDiff(due: Date, now = new Date()) {
 }
 
 export function countdown(item: Item, now = new Date()) {
-  if (!item.due_at) return { label: "未设时间", sub: "点击设置", tone: "normal" as const };
+  if (!item.due_at) return { label: "未设时间", sub: "", tone: "normal" as const };
   const due = new Date(item.due_at);
   const diff = dayDiff(due, now);
-  if (diff < 0) return { label: `逾期 ${-diff} 天`, sub: fmtDate(due), tone: "overdue" as const };
-  if (diff === 0) return { label: "今天", sub: item.all_day ? "23:59 前" : fmtTime(due), tone: "today" as const };
-  if (diff === 1) return { label: "明天", sub: item.all_day ? "23:59 前" : fmtTime(due), tone: "soon" as const };
-  if (diff <= 7) return { label: `${diff} 天`, sub: `${fmtDate(due)} ${fmtWeek(due)}`, tone: "soon" as const };
+  if (diff < 0) return { label: `逾期 ${-diff} 天`, sub: "", tone: "overdue" as const };
+  if (diff === 0) return { label: "今天", sub: item.all_day ? "23:59" : fmtTime(due), tone: "today" as const };
+  if (diff === 1) return { label: "明天", sub: item.all_day ? "23:59" : fmtTime(due), tone: "soon" as const };
+  if (diff <= 7) return { label: `${diff} 天`, sub: fmtWeek(due), tone: "soon" as const };
   return { label: fmtDate(due), sub: fmtWeek(due), tone: "normal" as const };
 }
 

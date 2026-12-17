@@ -1,7 +1,7 @@
 import type { Item } from "../types";
 import { COLORS } from "../types";
-import { countdown, fmtDateTime, priorityLabel } from "../lib";
-import { IconCheck, IconSpark } from "./Icons";
+import { countdown } from "../lib";
+import { IconCheck } from "./Icons";
 
 interface Props {
   item: Item;
@@ -14,12 +14,12 @@ export function ItemCard({ item, onToggle, onOpen, index = 0 }: Props) {
   const cd = countdown(item);
   const color = COLORS[item.color] ?? COLORS.indigo;
   const toneClass =
-    item.status === "completed" ? "done" : cd.tone === "overdue" ? "overdue" : cd.tone === "today" ? "today" : cd.tone === "soon" ? "soon" : "";
+    item.status === "completed" ? "done" : cd.tone === "overdue" ? "overdue" : cd.tone === "today" ? "today" : "";
 
   return (
     <article
       className={`card ${toneClass}`}
-      style={{ animationDelay: `${Math.min(index, 8) * 30}ms` }}
+      style={{ animationDelay: `${Math.min(index, 8) * 25}ms` }}
       onClick={() => onOpen(item)}
     >
       <div className="bar" style={{ background: color }} />
@@ -31,28 +31,19 @@ export function ItemCard({ item, onToggle, onOpen, index = 0 }: Props) {
           onToggle(item);
         }}
       >
-        <IconCheck size={14} />
+        <IconCheck size={13} />
       </button>
       <div className="body">
         <h3 className="title">
+          {item.priority === 2 && <span className="p-dot" aria-label="重要" />}
           {item.title}
-          {item.source === "nlp" && (
-            <span className="chip" style={{ background: "#eef0ff", color: "#3d4fe0" }}>
-              <IconSpark size={10} /> AI
-            </span>
-          )}
         </h3>
         {item.note && <p className="note">{item.note}</p>}
-        <div className="meta">
-          {item.priority === 2 && <span className="chip priority-2">重要</span>}
-          {item.priority === 0 && <span className="chip priority-0">不急</span>}
-          <span className="due">{item.due_at ? fmtDateTime(item.due_at) : "未设置时间"}</span>
-        </div>
       </div>
       <div className="right">
         <div className="countdown">
           {cd.label}
-          <small>{cd.sub}</small>
+          {cd.sub && <small>{cd.sub}</small>}
         </div>
       </div>
     </article>

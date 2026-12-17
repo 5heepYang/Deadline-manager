@@ -61,8 +61,7 @@ export function ItemSheet({ item, onClose, onSave, onDelete, onToggle }: DetailP
         <div className="grabber" />
         {editing ? (
           <>
-            <h3>编辑日程</h3>
-            <p className="sub">调整时间后，提醒会自动跟着更新</p>
+            <h3 style={{ marginBottom: 18 }}>编辑日程</h3>
 
             <div className="field">
               <label>标题</label>
@@ -141,7 +140,6 @@ export function ItemSheet({ item, onClose, onSave, onDelete, onToggle }: DetailP
                     <span className={`chip priority-${item.priority}`}>{priorityLabel(item.priority)}</span>
                   )}
                   <span className="chip">{item.status === "completed" ? "已完成" : "进行中"}</span>
-                  {item.source === "nlp" && <span className="chip">AI 解析</span>}
                 </div>
               </div>
             </div>
@@ -213,8 +211,7 @@ export function AddSheet({ initialTitle = "", onClose, onCreate }: AddProps) {
       <div className="overlay" onClick={onClose} />
       <div className="sheet" role="dialog" aria-modal="true">
         <div className="grabber" />
-        <h3>新建日程</h3>
-        <p className="sub">也可以直接在首页用一句话描述，AI 会自动识别时间</p>
+        <h3 style={{ marginBottom: 18 }}>新建日程</h3>
 
         <div className="field">
           <label>标题</label>
