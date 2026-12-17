@@ -152,4 +152,10 @@ deadline/
 
 ---
 
+## License
+
+[MIT](LICENSE) © 2026 5heepYang
+
+---
+
 如果这个项目对你有帮助，欢迎 Star。也欢迎提 Issue 说说你希望它自动抓取哪些来源的日程。
