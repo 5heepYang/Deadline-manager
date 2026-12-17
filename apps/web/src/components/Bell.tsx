@@ -21,7 +21,7 @@ export function BellSheet({
               await onReadAll();
               onClose();
             }}
-            style={{ fontSize: 12, color: "#9aa1ad" }}
+            style={{ fontSize: 12, color: "var(--ink-3)" }}
           >
             全部已读
           </button>

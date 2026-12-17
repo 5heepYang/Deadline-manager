@@ -95,8 +95,8 @@ export function ItemSheet({ item, onClose, onSave, onDelete, onToggle }: DetailP
                       borderRadius: 12,
                       fontSize: 13,
                       fontWeight: 600,
-                      background: priority === p.value ? "#5b6cff" : "#f1f2f7",
-                      color: priority === p.value ? "#fff" : "#5b6270",
+                      background: priority === p.value ? "var(--accent-solid)" : "var(--chip-bg)",
+                      color: priority === p.value ? "#fff" : "var(--ink-2)",
                     }}
                   >
                     {p.label}
@@ -118,7 +118,7 @@ export function ItemSheet({ item, onClose, onSave, onDelete, onToggle }: DetailP
                       height: 30,
                       borderRadius: "50%",
                       background: hex,
-                      border: color === name ? "3px solid #171a20" : "3px solid transparent",
+                      border: color === name ? "3px solid var(--ink)" : "3px solid transparent",
                     }}
                   />
                 ))}
@@ -144,11 +144,11 @@ export function ItemSheet({ item, onClose, onSave, onDelete, onToggle }: DetailP
               </div>
             </div>
             {item.note && (
-              <p style={{ fontSize: 14, lineHeight: 1.7, color: "#5b6270", margin: "18px 0 0", whiteSpace: "pre-wrap" }}>
+              <p style={{ fontSize: 14, lineHeight: 1.7, color: "var(--ink-2)", margin: "18px 0 0", whiteSpace: "pre-wrap" }}>
                 {item.note}
               </p>
             )}
-            <p style={{ fontSize: 13, color: "#9aa1ad", margin: "16px 0 22px" }}>
+            <p style={{ fontSize: 13, color: "var(--ink-3)", margin: "16px 0 22px" }}>
               {item.due_at ? `截止：${fmtDate(new Date(item.due_at))} ${fmtWeek(new Date(item.due_at))} ${item.all_day ? "23:59" : fmtTime(new Date(item.due_at))}` : "还没有设置时间"}
             </p>
             <button className="btn" onClick={() => onToggle(item)}>
@@ -251,8 +251,8 @@ export function AddSheet({ initialTitle = "", onClose, onCreate }: AddProps) {
                   borderRadius: 12,
                   fontSize: 13,
                   fontWeight: 600,
-                  background: priority === p.value ? "#5b6cff" : "#f1f2f7",
-                  color: priority === p.value ? "#fff" : "#5b6270",
+                  background: priority === p.value ? "var(--accent-solid)" : "var(--chip-bg)",
+                  color: priority === p.value ? "#fff" : "var(--ink-2)",
                 }}
               >
                 {p.label}

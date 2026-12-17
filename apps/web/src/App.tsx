@@ -7,7 +7,7 @@ import { ItemCard } from "./components/ItemCard";
 import { ItemSheet, AddSheet } from "./components/Sheets";
 import { BellSheet } from "./components/Bell";
 import { BottomNav, type Tab } from "./components/Nav";
-import { IconArrowRight, IconCalendar, IconPlus, IconSend, IconSpark, IconBell } from "./components/Icons";
+import { IconArrowRight, IconCalendar, IconPlus, IconSend, IconSpark, IconBell, IconMoon, IconSun } from "./components/Icons";
 
 function Section({ title, count, children }: { title: string; count?: number; children: ReactNode }) {
   return (
@@ -36,6 +36,11 @@ export default function App() {
   const [bellOpen, setBellOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState("");
   const [now, setNow] = useState(() => new Date());
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    const saved = localStorage.getItem("deadline-theme");
+    if (saved === "light" || saved === "dark") return saved;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
   const toastTimer = useRef<number | undefined>(undefined);
 
   const toast = useCallback((msg: string) => {
@@ -59,6 +64,12 @@ export default function App() {
     const timer = window.setInterval(() => setNow(new Date()), 60_000);
     return () => window.clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("deadline-theme", theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0f1013" : "#f6f6f8");
+  }, [theme]);
 
   // 按 / 快速聚焦输入框
   useEffect(() => {
@@ -173,10 +184,19 @@ export default function App() {
             )}
           </h1>
         </div>
-        <button className="icon-btn" onClick={() => setBellOpen(true)} aria-label="提醒">
-          <IconBell size={20} />
-          {unread > 0 && <span className="badge">{unread}</span>}
-        </button>
+        <div className="top-actions">
+          <button
+            className="icon-btn"
+            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+            aria-label="切换夜间模式"
+          >
+            {theme === "dark" ? <IconSun size={19} /> : <IconMoon size={19} />}
+          </button>
+          <button className="icon-btn" onClick={() => setBellOpen(true)} aria-label="提醒">
+            <IconBell size={20} />
+            {unread > 0 && <span className="badge">{unread}</span>}
+          </button>
+        </div>
       </header>
 
       {tab === "today" && (
@@ -314,7 +334,7 @@ export default function App() {
             <IconArrowRight size={17} className="arrow" />
           </button>
           <div className="me-row">
-            <div className="ico" style={{ background: "#f2f3f7", color: "#5a6070" }}>
+            <div className="ico" style={{ background: "var(--chip-bg)", color: "var(--ink-2)" }}>
               <IconSpark size={18} />
             </div>
             已完成 {stats?.completed ?? 0} 件
@@ -334,8 +354,8 @@ export default function App() {
             left: "50%",
             bottom: "calc(var(--nav-h) + 96px)",
             transform: "translateX(-50%)",
-            background: "rgba(23,26,32,0.9)",
-            color: "#fff",
+            background: "var(--toast-bg)",
+            color: "var(--toast-ink)",
             padding: "10px 18px",
             borderRadius: 999,
             fontSize: 13,
